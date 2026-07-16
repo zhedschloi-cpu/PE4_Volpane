@@ -26,7 +26,7 @@
   body{
     background: var(--charcoal);
     color: var(--parchment);
-    font-family: 'Gerogia', sans-serif;
+    font-family: 'Work Sans', sans-serif; /* Adjusted to work with your loaded Google Font */
   }
 
   .display-font{
@@ -38,16 +38,29 @@
     font-family: 'JetBrains Mono', monospace;
   }
 
-  .roastery-header{
+  /* Navigation Bar Custom Styling to match your layout's palette */
+  .navbar {
+    background-color: var(--charcoal-soft) !important;
     border-bottom: 1px solid var(--hairline);
   }
 
-  .brand-mark{
+  .navbar-brand {
     font-family: 'Fraunces', serif;
     font-weight: 600;
-    font-size: 1.35rem;
     letter-spacing: 0.02em;
-    color: var(--parchment);
+    color: var(--parchment) !important;
+  }
+
+  .nav-link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: rgba(239, 231, 218, 0.6) !important;
+  }
+
+  .nav-link.active, .nav-link:hover {
+    color: var(--copper-bright) !important;
   }
 
   .eyebrow{
@@ -218,7 +231,7 @@
   footer{
     border-top: 1px solid var(--hairline);
     color: rgba(239,231,218,0.4);
-    font-family: 'Georgia', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 0.72rem;
     letter-spacing: 0.05em;
   }
@@ -232,16 +245,26 @@
 </head>
 <body>
 
-<header class="roastery-header py-3">
-  <div class="container d-flex align-items-center justify-content-between">
-    <span class="brand-mark">Ember &amp; Hearth</span>
-    <span class="eyebrow d-none d-sm-inline">Roasted Weekly &middot; Shipped Fresh</span>
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Ember &amp; Hearth</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link active" href="index.html">Home</a>
+        <a class="nav-link" href="about.html">About Us</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+      </div>
+    </div>
   </div>
-</header>
+</nav>
 
 <section class="container pt-5 pb-4">
   <p class="eyebrow mb-2">Current Lot &mdash; Single-Origin Selects</p>
-  <h1 class="display-font fw-semibold mb-3" style="font-size: clamp(2rem, 4vw, 3rem);">
+  <h1 class="display-font fw-semibold mb-3" style="font-size: clamp(2rem, 4vw, 3rem); color: var(--parchment);">
     Three origins, three roast profiles, one small batch each.
   </h1>
   <p class="lede">
@@ -359,7 +382,7 @@
 </main>
 
 <footer class="py-4">
-  <div class="container">
+  <div class="container text-center">
     Ember &amp; Hearth Coffee Roasters &middot; Small-batch, roasted to order
   </div>
 </footer>
