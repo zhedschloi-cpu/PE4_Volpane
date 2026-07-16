@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember &amp; Hearth Coffee Roasters — Single-Origin Selects</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Fonts: Fraunces (display), Work Sans (body), JetBrains Mono (data/utility) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --charcoal:      #1c1815;
+    --charcoal-soft: #262019;
+    --parchment:     #efe7da;
+    --copper:        #c1662f;
+    --copper-bright: #e0812f;
+    --sage:          #8a9a7e;
+    --hairline:      rgba(239,231,218,0.14);
+  }
+
+  body{
+    background: var(--charcoal);
+    color: var(--parchment);
+    font-family: 'Gerogia', sans-serif;
+  }
+
+  .display-font{
+    font-family: 'Fraunces', serif;
+    font-optical-sizing: auto;
+  }
+
+  .mono{
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .roastery-header{
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .brand-mark{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.35rem;
+    letter-spacing: 0.02em;
+    color: var(--parchment);
+  }
+
+  .eyebrow{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--copper-bright);
+  }
+
+  .lede{
+    max-width: 640px;
+    color: rgba(239,231,218,0.72);
+    font-size: 1.05rem;
+  }
+
+  .product-card{
+    background: var(--charcoal-soft);
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .product-card:hover{
+    transform: translateY(-4px);
+    border-color: rgba(224,129,47,0.45);
+  }
+
+  .card-img-wrap{
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+
+  .card-img-wrap img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: saturate(1.05);
+    transition: transform 0.5s ease;
+  }
+
+  .product-card:hover .card-img-wrap img{
+    transform: scale(1.05);
+  }
+
+  .origin-tag{
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    background: rgba(28,24,21,0.82);
+    border: 1px solid var(--hairline);
+    color: var(--parchment);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    backdrop-filter: blur(2px);
+  }
+
+  .card-body-custom{
+    padding: 1.35rem 1.35rem 1.5rem;
+  }
+
+  .product-title{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.3rem;
+    color: var(--parchment);
+    margin-bottom: 0.15rem;
+  }
+
+  .product-sub{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.85rem;
+  }
+
+  .product-desc{
+    color: rgba(239,231,218,0.68);
+    font-size: 0.93rem;
+    line-height: 1.55;
+    margin-bottom: 1.1rem;
+  }
+
+  .roast-gauge{
+    margin-bottom: 1.15rem;
+  }
+
+  .roast-gauge-label{
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(239,231,218,0.5);
+    margin-bottom: 0.35rem;
+  }
+
+  .roast-gauge-track{
+    display: flex;
+    gap: 4px;
+  }
+
+  .roast-gauge-seg{
+    height: 5px;
+    flex: 1;
+    border-radius: 2px;
+    background: rgba(239,231,218,0.14);
+  }
+
+  .roast-gauge-seg.filled{
+    background: linear-gradient(90deg, var(--copper), var(--copper-bright));
+  }
+
+  .price-row{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--hairline);
+    padding-top: 1rem;
+  }
+
+  .price{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--parchment);
+  }
+
+  .price span{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: rgba(239,231,218,0.5);
+    font-weight: 400;
+  }
+
+  .btn-copper{
+    background: var(--copper);
+    border: 1px solid var(--copper);
+    color: var(--charcoal);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+    padding: 0.5rem 1.15rem;
+    border-radius: 4px;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  .btn-copper:hover{
+    background: var(--copper-bright);
+    color: var(--charcoal);
+    transform: translateY(-1px);
+  }
+
+  .btn-copper:focus-visible{
+    outline: 2px solid var(--copper-bright);
+    outline-offset: 2px;
+  }
+
+  footer{
+    border-top: 1px solid var(--hairline);
+    color: rgba(239,231,218,0.4);
+    font-family: 'Georgia', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .product-card, .card-img-wrap img, .btn-copper{
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="roastery-header py-3">
+  <div class="container d-flex align-items-center justify-content-between">
+    <span class="brand-mark">Ember &amp; Hearth</span>
+    <span class="eyebrow d-none d-sm-inline">Roasted Weekly &middot; Shipped Fresh</span>
+  </div>
+</header>
+
+<section class="container pt-5 pb-4">
+  <p class="eyebrow mb-2">Current Lot &mdash; Single-Origin Selects</p>
+  <h1 class="display-font fw-semibold mb-3" style="font-size: clamp(2rem, 4vw, 3rem);">
+    Three origins, three roast profiles, one small batch each.
+  </h1>
+  <p class="lede">
+    Every lot below was cupped and roasted within the last ten days. Pick a profile
+    by roast level and tasting notes, or grab all three to compare side by side.
+  </p>
+</section>
+
+<main class="container pb-5">
+  <div class="row g-4">
+
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="product-card h-100 d-flex flex-column">
+        <div class="card-img-wrap">
+          <span class="origin-tag">Yirgacheffe, Ethiopia</span>
+          <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=800&q=80"
+               alt="Light roast coffee beans in a burlap-lined bowl">
+        </div>
+        <div class="card-body-custom d-flex flex-column flex-grow-1">
+          <h2 class="product-title">Highland Floral</h2>
+          <p class="product-sub">Washed &middot; 1,950m elevation</p>
+          <p class="product-desc">
+            Bright and tea-like, with notes of bergamot, jasmine, and stone fruit.
+            A gentle, sweet cup that shines as a pour-over.
+          </p>
+
+          <div class="roast-gauge">
+            <div class="roast-gauge-label"><span>Roast level</span><span>Light</span></div>
+            <div class="roast-gauge-track">
+              <div class="roast-gauge-seg filled"></div>
+              <div class="roast-gauge-seg"></div>
+              <div class="roast-gauge-seg"></div>
+              <div class="roast-gauge-seg"></div>
+              <div class="roast-gauge-seg"></div>
+            </div>
+          </div>
+
+          <div class="price-row mt-auto">
+            <span class="price">$19 <span>/ 12oz bag</span></span>
+            <button type="button" class="btn btn-copper">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="product-card h-100 d-flex flex-column">
+        <div class="card-img-wrap">
+          <span class="origin-tag">Huila, Colombia</span>
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=800&q=80"
+               alt="Medium roast coffee beans being scooped">
+        </div>
+        <div class="card-body-custom d-flex flex-column flex-grow-1">
+          <h2 class="product-title">Caramel Ridge</h2>
+          <p class="product-sub">Honey-processed &middot; 1,700m elevation</p>
+          <p class="product-desc">
+            A balanced, syrupy cup with caramel, red apple, and toasted almond.
+            Equally at home in a drip machine or an espresso shot.
+          </p>
+
+          <div class="roast-gauge">
+            <div class="roast-gauge-label"><span>Roast level</span><span>Medium</span></div>
+            <div class="roast-gauge-track">
+              <div class="roast-gauge-seg filled"></div>
+              <div class="roast-gauge-seg filled"></div>
+              <div class="roast-gauge-seg filled"></div>
+              <div class="roast-gauge-seg"></div>
+              <div class="roast-gauge-seg"></div>
+            </div>
+          </div>
+
+          <div class="price-row mt-auto">
+            <span class="price">$17 <span>/ 12oz bag</span></span>
+            <button type="button" class="btn btn-copper">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="product-card h-100 d-flex flex-column">
+        <div class="card-img-wrap">
+          <span class="origin-tag">Mandheling, Sumatra</span>
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80"
+               alt="Dark roast coffee beans with a glossy sheen">
+        </div>
+        <div class="card-body-custom d-flex flex-column flex-grow-1">
+          <h2 class="product-title">Ember Barrel</h2>
+          <p class="product-sub">Wet-hulled &middot; 1,300m elevation</p>
+          <p class="product-desc">
+            Deep and resinous, with dark chocolate, cedar, and a low, earthy
+            sweetness. Built for espresso and for anyone who wants a bold mug.
+          </p>
+
+          <div class="roast-gauge">
+            <div class="roast-gauge-label"><span>Roast level</span><span>Dark</span></div>
+            <div class="roast-gauge-track">
+              <div class="roast-gauge-seg filled"></div>
+              <div class="roast-gauge-seg filled"></div>
+              <div class="roast-gauge-seg filled"></div>
+              <div class="roast-gauge-seg filled"></div>
+              <div class="roast-gauge-seg"></div>
+            </div>
+          </div>
+
+          <div class="price-row mt-auto">
+            <span class="price">$18 <span>/ 12oz bag</span></span>
+            <button type="button" class="btn btn-copper">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="py-4">
+  <div class="container">
+    Ember &amp; Hearth Coffee Roasters &middot; Small-batch, roasted to order
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
